@@ -102,3 +102,19 @@ STATIC_URL = "static/"
 
 # Первичный ключ по умолчанию
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# DRF + Spectacular
+REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Electronics Retail Network API",
+    "DESCRIPTION": "API для управления узлами сети и товарами",
+    "VERSION": "1.0.0",
+}
