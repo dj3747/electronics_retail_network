@@ -2,9 +2,7 @@ from django.db import models
 
 
 class NetworkNode(models.Model):
-    """
-    Узел сети электроники: завод, розничная сеть или ИП.
-    """
+    """Узел сети электроники: завод, розничная сеть или ИП."""
 
     COUNTRY_CHOICES = [
         ("RU", "Россия"),

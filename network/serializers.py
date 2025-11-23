@@ -15,15 +15,7 @@ class SupplierSerializer(serializers.ModelSerializer):
 
 
 class NetworkNodeSerializer(serializers.ModelSerializer):
-    """
-    Сериализатор для узлов сети.
-
-    Архитектурные особенности:
-        - supplier: вложенный объект (только для чтения)
-        - supplier_id: ID поставщика (для записи)
-        - level: вычисляемый уровень узла
-        - debt: только для чтения
-    """
+    """Сериализатор для узлов сети."""
 
     supplier = SupplierSerializer(read_only=True)
     supplier_id = serializers.PrimaryKeyRelatedField(
@@ -58,11 +50,7 @@ class NetworkNodeSerializer(serializers.ModelSerializer):
 
 
 class ProductSerializer(serializers.ModelSerializer):
-    """
-    Сериализатор для модели Product.
-
-    Включает вложенный узел сети (NetworkNode) в виде объекта.
-    """
+    """Сериализатор для модели Product."""
 
     network_node = NetworkNodeSerializer(read_only=True)
     network_node_id = serializers.PrimaryKeyRelatedField(

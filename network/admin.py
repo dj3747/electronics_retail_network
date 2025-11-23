@@ -6,16 +6,7 @@ from network.models import NetworkNode, Product
 
 @admin.register(NetworkNode)
 class NetworkNodeAdmin(admin.ModelAdmin):
-    """
-    Административный интерфейс для управления узлами сети.
-
-    Возможности:
-        - Отображение ключевых полей в списке объектов
-        - Фильтрация по названию города, стране, поставщику
-        - Поиск по названию, email, городу, стране
-        - Отображение поставщика в виде кликабельной ссылки
-        - Действие администратора: обнуление задолженности перед поставщиком
-    """
+    """Административный интерфейс для управления узлами сети."""
 
     list_display = (
         "name",
@@ -33,9 +24,7 @@ class NetworkNodeAdmin(admin.ModelAdmin):
 
     @admin.display(description="Поставщик", ordering="supplier__name")
     def supplier_link(self, obj):
-        """
-        Возвращает HTML-ссылку на карточку поставщика, если он указан.
-        """
+        """Возвращает HTML-ссылку на карточку поставщика, если он указан."""
         if obj.supplier:
             return format_html(
                 '<a href="/admin/network/networknode/{}/change/">{}</a>',
